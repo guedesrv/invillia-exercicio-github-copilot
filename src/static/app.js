@@ -20,11 +20,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const spotsLeft = details.max_participants - details.participants.length;
 
+        // build participants HTML: count + chips list (or message when vazio)
+        const participantsCount = details.participants.length;
+        const participantsHtml = participantsCount
+          ? `<div class="participants-container">
+               <div class="participants-count">${participantsCount} participante${participantsCount > 1 ? "s" : ""}</div>
+               <ul class="participants-list">
+                 ${details.participants.map((p) => `<li class="participant-chip">${p}</li>`).join("")}
+               </ul>
+             </div>`
+          : `<div class="participants-container"><em>Nenhum participante ainda.</em></div>`;
+
         activityCard.innerHTML = `
           <h4>${name}</h4>
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          ${participantsHtml}
         `;
 
         activitiesList.appendChild(activityCard);
